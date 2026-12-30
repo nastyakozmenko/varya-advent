@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Varya's Advent Calendar</title>
+<meta name="claude:search" content="Интерактивный адвент-календарь для изучения английского уровня B1: 21 ячейка с заданиями на лексику и аудирование. Филворды, кроссворды, аудио с пропусками, диалоги, идиомы, эмодзи-загадки, посты. Кремовый фон, красные, зелёные и золотистые плитки, белка в шарфе у ёлки. Advent calendar, vocabulary game.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Shantell+Sans:wght@600;800&display=swap">
+<style>
+:root{--bg:#f9eee4;--card:#fffaf5;--ink:#351013;--mut:#7a5650;--red:#8d1a22;--deep:#6a0f16;--pine:#1f3a24;--leaf:#2f5c35;--gold:#d9ac74;--line:#e3c39b;--ok:#2f6b39;--no:#b3261e;--disp:"Shantell Sans","Comic Sans MS",cursive}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:var(--disp);line-height:1.08;margin:0}
+p{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #e08a1e;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#home{max-width:1260px;margin:auto;padding:clamp(20px,4vw,44px) max(16px,1.5vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(20px,4vw,60px);align-items:start}
+.who{font:600 18px var(--disp);color:var(--red)}
+h1{font-size:clamp(38px,5vw,60px);font-weight:800;color:var(--red);margin:14px 0 16px}
+.intro{color:var(--mut);max-width:34em}
+.prog{display:flex;align-items:center;gap:12px;margin:16px 0 8px;font-weight:800;color:var(--red)}
+.prog i{flex:1;max-width:230px;height:12px;border-radius:9px;background:#ecd8c4;overflow:hidden}.prog b{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+.hero svg{width:100%;max-width:400px;display:block}
+#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(92px,10.4vw,132px);gap:12px;grid-auto-flow:dense}
+.door{border:0;border-radius:18px;position:relative;color:#fff;overflow:hidden;padding:0;display:flex;align-items:center;justify-content:center;gap:8%;box-shadow:0 5px 14px #6a0f1626;transition:transform .15s}
+.door:hover{transform:translateY(-3px)}
+.door .num{font-weight:800;font-size:clamp(30px,3.4vw,44px);position:relative;text-shadow:0 2px 3px #0004}
+.door svg{position:relative;height:76%;max-width:52%}
+.door::before{content:"";position:absolute;inset:0;opacity:.17}
+.p1::before{background:radial-gradient(#fff 2.6px,#0000 3px) 0 0/24px 24px}
+.p2::before{background:repeating-linear-gradient(120deg,#fff 0 9px,#0000 9px 26px)}
+.p3::before{background:conic-gradient(from 135deg at 50% 0,#fff 90deg,#0000 0) 0 0/26px 13px,conic-gradient(from 135deg at 50% 0,#0000 90deg,#0000 0);-webkit-mask:repeating-linear-gradient(#000 0 13px,#0000 13px 26px);mask:repeating-linear-gradient(#000 0 13px,#0000 13px 26px)}
+.r{background:var(--red)}.d{background:var(--deep)}.g{background:var(--pine)}.l{background:var(--leaf)}.o{background:#c08a4b}
+.w{grid-column:span 2}.t{grid-row:span 2;flex-direction:column;gap:5%}.t svg{height:56%;max-width:84%}.b{grid-column:span 2;grid-row:span 2;flex-direction:column;gap:3%}.b svg{height:66%;max-width:80%}.b .num{font-size:clamp(34px,4vw,54px)}
+.door:last-child{grid-area:4/5/6/7}
+.door.done::after{content:"✓";position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--ok);font:800 18px/28px Nunito,sans-serif}
+@media(max-width:860px){#home{grid-template-columns:minmax(0,1fr)}.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center}}
+@media(max-width:560px){#grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:27vw;gap:10px}.door:nth-child(20){grid-column:span 2}.door:last-child{grid-area:auto/span 3/span 2/auto}body{font-size:16px}h1{font-size:36px}}
+</style>
+<main id="home">
+ <div class="top">
+  <div>
+   <p class="who">Vocabulary · B1</p>
+   <h1>Varya’s Advent Calendar</h1>
+   <p class="intro">Открывайте ячейки по порядку и выполняйте задания. Каждое занимает 5–15 минут. Все слова были на наших уроках в этом году.</p>
+   <div class="prog"><i><b id="bar"></b></i><span id="cnt">0 из 21</span></div>
+  </div>
+  <div class="hero">
+  <svg viewBox="0 0 400 380" role="img" aria-label="Белка в красном шарфе с кружкой у ёлки">
+   <defs>
+    <linearGradient id="pn" x1="0" x2="1"><stop stop-color="#3c8443"/><stop offset="1" stop-color="#1b4526"/></linearGradient>
+    <linearGradient id="fu" x1="0" x2="1"><stop stop-color="#e08a45"/><stop offset="1" stop-color="#b85a24"/></linearGradient>
+   </defs>
+   <ellipse cx="205" cy="360" rx="190" ry="14" fill="#ecd8c4"/>
+   <rect x="86" y="325" width="22" height="35" fill="#6b3f24"/>
+   <g fill="url(#pn)"><path d="M97 215 178 318Q184 332 168 332H26Q10 332 16 318Z"/><path d="M97 140 162 240Q167 252 152 252H42Q27 252 32 240Z"/><path d="M97 72 143 162Q147 173 134 173H60Q47 173 51 162Z"/></g>
+   <path d="m97 40 9 19 21 3-15 15 3 21-18-10-18 10 3-21-15-15 21-3Z" fill="#eab04a"/>
+   <g fill="#d8303a"><circle cx="78" cy="150" r="8"/><circle cx="128" cy="226" r="9"/><circle cx="52" cy="306" r="9"/></g><g fill="#f0bb58"><circle cx="70" cy="228" r="8"/><circle cx="136" cy="308" r="9"/></g><g fill="#fff"><circle cx="110" cy="190" r="5"/><circle cx="94" cy="290" r="7"/></g>
+   <path d="M318 352C398 340 406 262 372 222c-26-31-18-54 2-66-54-22-98 22-88 84 6 40-6 84-22 104Z" fill="#a44d1d"/>
+   <path d="M322 332c44-14 50-62 28-90-22-30-20-56-6-72-34 8-46 44-38 84 6 34-2 62-12 76Z" fill="#e69b58"/>
+   <path d="M196 356c-12-60 8-124 58-124s72 64 60 124Z" fill="url(#fu)"/><path d="M220 356c-8-44 6-92 34-92s42 48 34 92Z" fill="#fbe3c6"/>
+   <path d="m206 104-4-46 34 28ZM300 104l6-46-36 28Z" fill="#b85a24"/>
+   <path d="M184 158c0-46 32-78 70-78s70 32 70 78c0 42-34 66-70 66s-70-24-70-66Z" fill="url(#fu)"/>
+   <path d="M208 180c0-24 22-32 46-32s46 8 46 32c0 26-22 40-46 40s-46-14-46-40Z" fill="#fbe3c6"/>
+   <circle cx="224" cy="146" r="11" fill="#2a1512"/><circle cx="284" cy="146" r="11" fill="#2a1512"/><circle cx="228" cy="142" r="4" fill="#fff"/><circle cx="288" cy="142" r="4" fill="#fff"/>
+   <ellipse cx="254" cy="168" rx="9" ry="7" fill="#5a2415"/><path d="M254 175v8m-14 2q7 8 14-2 7 10 14 2" fill="none" stroke="#5a2415" stroke-width="3.5" stroke-linecap="round"/>
+   <circle cx="205" cy="172" r="10" fill="#f0906c" opacity=".7"/><circle cx="303" cy="172" r="10" fill="#f0906c" opacity=".7"/>
+   <path d="M196 214q58 34 116 0l6 22q-64 36-128 0Z" fill="#c9242e"/><path d="m288 236 28-6 10 62-28 6Z" fill="#a81a24"/><path d="m300 292 26-5" stroke="#f3d9b8" stroke-width="5"/>
+   <path d="M214 288h64l-6 48q-1 8-9 8h-34q-8 0-9-8Z" fill="#fff"/><path d="M214 300h63l-2 14h-59Z" fill="#2f5c35"/><path d="M276 298c26-4 26 34-3 32" fill="none" stroke="#fff" stroke-width="8"/><ellipse cx="246" cy="288" rx="32" ry="7" fill="#7c1420"/><circle cx="256" cy="285" r="9" fill="#f29a2e"/>
+   <g fill="#b85a24"><ellipse cx="212" cy="312" rx="15" ry="11"/><ellipse cx="282" cy="318" rx="14" ry="11"/></g>
+   <path d="M232 272q-8-10 0-18t0-18M256 270q-8-10 0-18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+   <g fill="#8f4418"><ellipse cx="222" cy="354" rx="24" ry="10"/><ellipse cx="288" cy="354" rx="24" ry="10"/></g>
+  </svg></div>
+ </div>
+ <div id="grid"></div>
+</main>
+
+<style>
+#day header{position:sticky;top:0;z-index:5;color:#fff;display:flex;align-items:center;gap:18px;padding:10px max(16px,2.4vw);min-height:66px}
+#day h2{font-size:clamp(19px,2.4vw,26px);flex:1}#day header .num{font-size:32px;font-weight:800}
+#x{width:44px;height:44px;border:0;border-radius:12px;background:#ffffff33;color:#fff;font-size:26px;line-height:1}
+#body{max-width:800px;margin:auto;padding:24px 16px 130px;display:grid;gap:14px}
+#ttl:focus{outline:0}#day header.o{background:var(--red)}
+.hint{color:var(--mut)}
+.card{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 3px 10px #6a0f1614;border:2px solid #0000}
+.card.y{border-color:var(--ok)}.card.n{border-color:var(--no)}
+.sent{line-height:2.5}.au{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.play,.slow,.btn,.chip{min-height:44px;border-radius:12px;padding:8px 16px;font-weight:800;border:2px solid #0000}
+.play{background:var(--leaf);color:#fff}.slow{background:#dbe7d8;color:var(--pine)}
+.chip{background:#fff;border-color:var(--line);font-weight:600;text-align:left}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip.on{background:#fbe6bd;border-color:#c98a2b}.chip.y{background:#dcefdc;border-color:var(--ok)}.chip.n{background:#fbdcd8;border-color:var(--no)}
+.sent input,.line input,select{min-height:42px;font-size:16px;border:2px solid var(--line);border-radius:10px;background:#fff;padding:4px 10px;text-align:center;font-weight:800;max-width:100%}
+input.y,select.y{border-color:var(--ok);background:#e8f4e8}input.n,select.n{border-color:var(--no);background:#fdeae8}
+.slot{min-height:62px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px}
+.link{border:0;background:none;color:var(--red);font-weight:800;text-decoration:underline;justify-self:start;min-height:44px;padding:0;text-align:left}
+.fix{color:var(--ok);font-weight:800;margin-top:6px}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;line-height:2.4}.line b{color:var(--red)}.line:nth-child(even) b{color:var(--leaf)}
+.emo{font-size:36px;letter-spacing:4px;line-height:1.3}
+.q{font-weight:800}.long{line-height:1.8}
+.post .av{width:44px;height:44px;border-radius:50%;background:#e2707a;color:#fff;font:800 22px/44px var(--disp);text-align:center;flex:none}
+.ph{display:flex;gap:12px;align-items:center;font-weight:800}.post h3{margin:14px 0 4px;font-size:21px}.tags{color:#2c5a94;margin-top:12px}
+#fw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-width:520px;width:100%;margin:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+#fw button{aspect-ratio:1;border:0;border-radius:10px;background:var(--card);box-shadow:0 2px 5px #6a0f161f;font-weight:800;font-size:clamp(18px,4.6vw,28px);padding:0;touch-action:none}
+#fw .sel{background:#f3c768}#fw .hi{outline:3px solid #e08a1e}#fw .left{background:var(--red);color:#fff}
+ol.cl{margin:0;padding-left:26px}ol.cl li{padding:4px 0}ol.cl .f{color:var(--ok)}
+.strip{position:sticky;top:66px;z-index:4;background:#2c0d10;color:#fff;border-radius:16px;padding:12px 16px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,230px);align-items:center}
+.strip input{color:var(--ink);min-height:44px;font-size:18px;border-radius:10px;border:0;padding:4px 12px;letter-spacing:3px;font-weight:800;text-transform:uppercase;width:100%}
+#cw{display:grid;gap:3px;margin:auto;width:100%}
+#cw button{aspect-ratio:1;position:relative;border:2px solid var(--line);border-radius:7px;background:#fff;padding:0;font-weight:800;font-size:clamp(14px,3.6vw,20px)}
+#cw span{position:relative;top:.16em;left:.14em}#cw small{position:absolute;left:2px;top:0;font-size:10px;line-height:1.1;font-weight:600}#cw .on{background:#fbe6bd;border-color:#c98a2b}#cw .y{background:#dcefdc;border-color:var(--ok)}#cw .n{background:#fbdcd8;border-color:var(--no)}
+.clues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}.clues h3{margin:0}.clues button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 0;min-height:44px}.clues .give-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:12px}.clues .give{width:auto;min-height:44px;padding:6px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:15px;font-weight:800;color:var(--red)}.clues .give:disabled{color:var(--mut);background:none;cursor:default}.pat{font-weight:800;letter-spacing:2px;color:#94590f;white-space:nowrap}#cw .tip{color:#b06c12}
+.clues .on{font-weight:800;color:var(--red)}
+#fin{background:var(--pine);color:#fff}#fin h3{font:800 25px var(--disp);margin:0 0 8px}#fin dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin:14px 0}#fin dt{font-weight:800}#fin dd{margin:0;opacity:.88}
+#fin .ask{background:#ffffff1f;border-radius:14px;padding:14px}#fin .ask b{display:block}
+#foot{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid #ecd8c4;padding:11px 16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center;z-index:6}
+.btn{background:var(--red);color:#fff}.btn.sec{background:#fff;color:var(--red);border-color:var(--red)}
+#msg{font-weight:800}
+@media(max-width:560px){.strip,.clues,#fin dl{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:52px minmax(0,1fr)}.card{padding:14px}}
+</style>
+<section id="day" hidden>
+ <header><span class="num" id="n"></span><h2 id="ttl" tabindex="-1"></h2><button id="x" aria-label="Закрыть">×</button></header>
+ <div id="body"></div>
+ <div id="foot"><span id="msg" role="status"></span><button class="btn" id="check">Проверить</button><button class="btn sec" id="show">Показать ответы</button><button class="btn sec" id="tip">Подсказка</button><button class="btn sec" id="again">Начать заново</button></div>
+</section>
+<script src="data.js"></script>
+<script src="grids.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
